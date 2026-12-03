@@ -36,17 +36,13 @@ def count_available(items):
             count = count + 1
     return count
 
-#======================================
-# Todo: Menu options should have names 
-#======================================
 
 
 
 def menu():
-    # Code smell: x is vague, and the menu bounds/quit value are numeric literals.
-    x = -1
+    choice = -1
     # valid choices are 0 to 4 (0 = Quit)
-    while not MENU_MIN <= x <= MENU_MAX:
+    while not MENU_MIN <= choice <= MENU_MAX:
         print("\n==============================================")
         print("RESOURCE CENTRE SYSTEM:")
         print("1. Add item")
@@ -55,19 +51,19 @@ def menu():
         print("4. Return item")
         print("5. Show how many items are available")
         print("0. Quit")
-        x = int(input("Enter your choice >"))
-        if not MENU_MIN <= x <= MENU_MAX:
+        choice = int(input("Enter your choice >"))
+        if not MENU_MIN <= choice <= MENU_MAX:
             print("Invalid choice, please enter again.\n")
-    return x
+    return choice
 
 
 def go():
     # Code smells: this long function handles every menu action; x, t, and d
     # are vague names, and the action branches repeat headers and item selection.
-    x = menu()
-    while x != QUIT:
+    choice = menu()
+    while choice != QUIT:
 
-        if x == ADD_ITEM:
+        if choice == ADD_ITEM:
             print("")
             print("==============================================")
             print("Add an item")
@@ -77,13 +73,13 @@ def go():
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
-            t = int(input("Enter option to select item type >"))
-            if t == TYPE_CAMERA:
+            item_type = int(input("Enter option to select item type >"))
+            if item_type == TYPE_CAMERA:
                 tag = input("Enter asset tag >")
                 desc = input("Enter description >")
                 cameras.append([tag, desc, AVAILABLE, ""])
                 print("Digital camera added.")
-            elif t == TYPE_LAPTOP:
+            elif item_type == TYPE_LAPTOP:
                 tag = input("Enter asset tag >")
                 desc = input("Enter description >")
                 laptops.append([tag, desc, AVAILABLE, ""])
@@ -91,7 +87,7 @@ def go():
             else:
                 print("Invalid item type.")
 
-        elif x == DISPLAY_ITEMS:
+        elif choice == DISPLAY_ITEMS:
             print("")
             print("==============================================")
             print("Display available items")
@@ -103,7 +99,7 @@ def go():
                 if i[2] == AVAILABLE:
                     print(i[0], i[1])
 
-        elif x == LOAN_ITEM:
+        elif choice == LOAN_ITEM:
             print("")
             print("==============================================")
             print("Loan an item")
@@ -111,36 +107,36 @@ def go():
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
-            t = int(input("Enter option to select item type >"))
-            if t == TYPE_CAMERA:
+            item_type = int(input("Enter option to select item type >"))
+            if item_type == TYPE_CAMERA:
                 for i in cameras:
                     if i[2] == AVAILABLE:
                         print(i[0], i[1])
                 tag = input("Enter asset tag >")
-                d = input("Enter due date >")
+                due_date = input("Enter due date >")
                 # Code smell: the loan logic nests loops and conditionals, making it hard to follow.
                 for i in cameras:
                     if i[0] == tag:
                         if i[2] == AVAILABLE:
                             i[2] = LOANED
-                            i[3] = d
+                            i[3] = due_date
                             print("Camera", tag, "loaned out.")
-            elif t == TYPE_LAPTOP:
+            elif item_type == TYPE_LAPTOP:
                 for i in laptops:
                     if i[2] == AVAILABLE:
                         print(i[0], i[1])
                 tag = input("Enter asset tag >")
-                d = input("Enter due date >")
+                due_date = input("Enter due date >")
                 for i in laptops:
                     if i[0] == tag:
                         if i[2] == AVAILABLE:
                             i[2] = LOANED
-                            i[3] = d
+                            i[3] = due_date
                             print("Laptop", tag, "loaned out.")
             else:
                 print("Invalid item type.")
 
-        elif x == RETURN_ITEM:
+        elif choice == RETURN_ITEM:
             print("")
             print("==============================================")
             print("Return an item")
@@ -148,15 +144,15 @@ def go():
             print("\nItem types:")
             print("1. Digital Camera")
             print("2. Laptop")
-            t = int(input("Enter option to select item type >"))
-            if t == TYPE_CAMERA:
+            item_type = int(input("Enter option to select item type >"))
+            if item_type == TYPE_CAMERA:
                 tag = input("Enter asset tag >")
                 for i in cameras:
                     if i[0] == tag:
                         i[2] = AVAILABLE
                         i[3] = ""
                         print("Camera", tag, "returned.")
-            elif t == TYPE_LAPTOP:
+            elif item_type == TYPE_LAPTOP:
                 tag = input("Enter asset tag >")
                 for i in laptops:
                     if i[0] == tag:
@@ -165,7 +161,7 @@ def go():
                         print("Laptop", tag, "returned.")
             else:
                 print("Invalid item type.")
-        elif x == SHOW_COUNTS:
+        elif choice == SHOW_COUNTS:
             print("")
             print("==============================================")
             print("Items available")
@@ -175,7 +171,7 @@ def go():
         else:
             print("Invalid choice.")
 
-        x = menu()
+        choice = menu()
 
     print("Good bye.")
 
